@@ -565,3 +565,5 @@ footer{border-top:1px solid var(--line); padding:24px 16px 80px; color:var(--mut
 .cp-n{font-size:14px; font-weight:800; fill:var(--ink); pointer-events:none}
 .cp-c{font-size:11px; fill:var(--muted); pointer-events:none}
 .cp-dir{font-size:13px; font-weight:800; fill:var(--muted); letter-spacing:.1em}
+.cp-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+@media (max-width:560px){ .cp-svg{min-width:600px} }

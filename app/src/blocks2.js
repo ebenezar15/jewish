@@ -350,12 +350,13 @@ X.camp = {
         '<text x="'+t.x+'" y="'+(t.y+(t.levi?4:-1))+'" text-anchor="middle" class="cp-n">'+(t.id === "priests" ? "Priests" : name)+'</text>'+(t.n?'<text x="'+t.x+'" y="'+(t.y+14)+'" text-anchor="middle" class="cp-c">'+t.n+'</text>':'')+'</g>';
     });
     g += '<text class="cp-dir" x="300" y="30" text-anchor="middle">North</text><text class="cp-dir" x="300" y="585" text-anchor="middle">South</text><text class="cp-dir" x="-44" y="304">West</text><text class="cp-dir" x="644" y="304" text-anchor="end">East</text>';
-    return H.title(k, H.I.map)+'<div class="cp" data-k="'+J(k)+'"><svg viewBox="-50 0 700 600" class="cp-svg" role="img" aria-label="The camp of Israel around the tabernacle">'+g+'</svg>'+
-      '<div class="geo-bar"><button class="btn small cp-march">Show the order of march</button><span class="geo-hint">Tap a tribe or Levite clan. Numbers are the fighting men counted in Numbers 1–2.</span></div>'+
+    return H.title(k, H.I.map)+'<div class="cp" data-k="'+J(k)+'"><div class="cp-scroll"><svg viewBox="-50 0 700 600" class="cp-svg" role="img" aria-label="The camp of Israel around the tabernacle">'+g+'</svg></div>'+
+      '<div class="geo-bar"><button class="btn small cp-march">Show the order of march</button><span class="geo-hint">Tap a tribe or Levite clan. Numbers are the fighting men counted in Numbers 1–2.<span class="geo-swipe"> Swipe sideways to see every side.</span></span></div>'+
       '<div class="cp-info" aria-live="polite"><b>'+H.md(k.intro_h||"God at the centre")+'</b><p>'+H.md(k.intro||"Twelve tribes camp in four groups of three, each facing the tent of meeting, with the Levites as an inner ring. The leading tribe of each side carries the banner.")+'</p></div></div>';
   },
   wire: function(el, H){
-    var k = rd(el), info = el.querySelector(".cp-info"), timer = [];
+    var k = rd(el), info = el.querySelector(".cp-info"), timer = [], sc = el.querySelector(".cp-scroll");
+    setTimeout(function(){ if (sc.scrollWidth > sc.clientWidth) sc.scrollLeft = (sc.scrollWidth - sc.clientWidth)/2; }, 60);
     function show(id){
       var t = CAMP.filter(function(x){ return x.id === id; })[0], c = (k.tribes||{})[id] || {};
       el.querySelectorAll(".cp-t").forEach(function(n){ n.classList.toggle("on", n.dataset.id === id); });
