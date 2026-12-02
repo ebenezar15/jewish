@@ -525,6 +525,62 @@ footer{border-top:1px solid var(--line); padding:24px 16px 80px; color:var(--mut
 @media (max-width:640px){ .geo-neareast{min-width:640px; max-height:none} .geo-swipe{display:inline} }
 .geo-swipe.hide{display:none!important}
 
+/* overlay */
+.ov{--ovh:210; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:12px}
+.ov-tabs{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px}
+.ov-tabs .ov-play{margin-left:auto}
+.ov-svg{width:100%; height:auto; display:block; color:var(--muted)}
+.ov-z{cursor:pointer; stroke:var(--surface); stroke-width:3; transition: fill .6s var(--ease)}
+.ov-z0{fill:hsl(var(--ovh) 45% 55% / .16)}
+.ov-z1{fill:hsl(var(--ovh) 50% 50% / .30)}
+.ov-z2{fill:hsl(var(--ovh) 55% 45% / .55)}
+.ov-z.on{stroke:var(--second); stroke-width:5}
+.ov-t{fill:var(--ink); font-size:17px; font-weight:700; pointer-events:none; paint-order:stroke; stroke:var(--surface); stroke-width:4px}
+.ov-arrow{stroke:currentColor; stroke-width:2.5}
+.ov-east{fill:var(--muted); font-size:12px; font-weight:600}
+.ov-info,.cp-info{background:var(--surface-2); border-radius:10px; padding:12px 14px; min-height:64px; margin-top:8px}
+.ov-info p,.cp-info p{margin:4px 0 0}
+.ov-info small,.cp-info small{display:block; color:var(--muted); font-weight:600}
+@media (max-width:520px){ .ov-t{font-size:22px} .ov-tabs .ov-play{margin-left:0} }
+
+/* vs */
+.vs{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px}
+.vs-head{display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; margin-bottom:10px}
+.vs-side{border-radius:12px; padding:12px 14px; color:#fff}
+.vs-side.a{background:var(--accent); color:var(--accent-ink)} .vs-side.b{background:var(--second); color:#1b1b1b; text-align:right}
+.vs-side b{display:block; font-size:1.05rem} .vs-side small{opacity:.85}
+.vs-mid{align-self:center; font-weight:800; color:var(--muted); font-size:1.1rem}
+.vs-tools{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.vs-rows{display:grid; gap:6px}
+.vs-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr); gap:10px; align-items:start; text-align:left; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:.92rem; animation: slidein .45s var(--ease) both}
+.vs-row .vs-k{grid-column:2; grid-row:1; text-align:center; font-weight:700; color:var(--muted); font-size:.82rem}
+.vs-row .vs-a{grid-column:1; grid-row:1; border-left:4px solid var(--accent); padding-left:8px}
+.vs-row .vs-b{grid-column:3; grid-row:1; border-right:4px solid var(--second); padding-right:8px; text-align:right}
+.vs-row.same{background:color-mix(in srgb, var(--third) 8%, var(--surface))}
+.vs-row.same .vs-k::after{content:" \2022 shared"; color:var(--third)}
+.vs-note{grid-column:1 / -1; display:none; color:var(--ink); background:var(--surface-2); border-radius:8px; padding:8px 10px}
+.vs-note small{color:var(--muted); font-weight:600}
+.vs-row.open .vs-note{display:block; animation: fade .3s}
+.vs-row[hidden]{display:none}
+.vs-hint{margin:8px 0 0; font-size:.85rem; color:var(--muted)}
+@media (max-width:560px){ .vs-row{grid-template-columns:1fr 1fr} .vs-row .vs-k{grid-column:1 / -1; grid-row:1} .vs-row .vs-a{grid-column:1; grid-row:2} .vs-row .vs-b{grid-column:2; grid-row:2} }
+
+/* camp */
+.cp{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:12px}
+.cp-svg{width:100%; max-width:560px; height:auto; display:block; margin:0 auto}
+.cp-tab{fill:color-mix(in srgb, #D4AF37 55%, var(--surface)); stroke:var(--ink); stroke-width:2}
+.cp-tl{font-size:12px; font-weight:800; fill:var(--ink)}
+.cp-t{cursor:pointer}
+.cp-t rect{fill:var(--surface-2); stroke:var(--line); stroke-width:2; transition: fill .35s, stroke .35s}
+.cp-t.lead rect{fill:color-mix(in srgb, var(--accent) 22%, var(--surface)); stroke:var(--accent)}
+.cp-t.levi rect{fill:color-mix(in srgb, var(--second) 22%, var(--surface)); stroke:var(--second)}
+.cp-t.on rect{fill:var(--accent); stroke:var(--accent)}
+.cp-t.on text{fill:var(--accent-ink)}
+.cp-t.done rect{opacity:.35}
+.cp-n{font-size:14px; font-weight:800; fill:var(--ink); pointer-events:none}
+.cp-c{font-size:11px; fill:var(--muted); pointer-events:none}
+.cp-dir{font-size:13px; font-weight:800; fill:var(--muted); letter-spacing:.1em}
+
 </style>
 </head>
 <body>
@@ -608,6 +664,26 @@ window.OVERVIEW_SHADOWS = [
   ]},
   {t:"flow", title:"How every chapter works", nodes:[{h:"In its own world", d:"What it was and how it was done"},{h:"Why God gave it", d:"Theological, cultural and practical reasons"},{h:"The shadow", d:"What it pointed to"},{h:"The substance", d:"How Jesus fulfils it"},{h:"The relationship restored", d:"What it means for us now"}]},
   {t:"callout", title:"Try the interactive pieces", text:"Look for maps you can play, a tabernacle you can walk through, step-by-step rituals, filterable charts of every king and judge, matching games and connection diagrams. The **Bible atlas** and **Shadow to substance** pages on the home screen gather them all in one place."}
+];
+
+window.OVERVIEW_TABERNACLE = [
+  {t:"p", text:"“Let them make me a sanctuary, that I may dwell in their midst.” The tabernacle is not a museum of old furniture. It is God’s answer to the deepest question in the Bible: **how can a holy God live with people?** This study follows that one design from Eden, through the tent of Moses and the tent of David, to Jesus, the church and your own life today."},
+  {t:"quote", text:"Let them make me a sanctuary, that I may dwell in their midst.", ref:"Exodus 25:8"},
+  {t:"overlay", title:"One design across the whole Bible", entry:"Approach from the east → inward", layers:[
+    {name:"Eden", note:"The garden was the first sanctuary: God walked there, cherubim guarded its eastern entrance, and Adam served as its priest.", zones:[{h:"The wider earth", d:"Land to be filled and cared for (Genesis 1:28)."},{h:"The garden", d:"Planted by God, entered from the east (Genesis 2:8; 3:24)."},{h:"Eden, God's presence", d:"Where God walked with people (Genesis 3:8)."}]},
+    {name:"Tabernacle", note:"The portable sanctuary built at Sinai.", zones:[{h:"Outer court", d:"Altar and laver; every Israelite could bring an offering."},{h:"Holy Place", d:"Lampstand, table and incense; priests only."},{h:"Most Holy Place", d:"The ark and mercy seat; the high priest once a year."}]},
+    {name:"Jesus", note:"“The Word became flesh and tabernacled among us” (John 1:14).", zones:[{h:"His public life", d:"Seen, heard and touched by crowds."},{h:"His disciples", d:"The inner circle who knew him closely."},{h:"His glory", d:"“We have seen his glory” (John 1:14; Matthew 17:2)."}]},
+    {name:"You", note:"“Do you not know that your body is a temple of the Holy Spirit within you?” (1 Corinthians 6:19). A devotional picture, not a biblical formula.", zones:[{h:"Your life and body", d:"Offered as a living sacrifice (Romans 12:1)."},{h:"Your heart and mind", d:"Renewed and filled with light (Romans 12:2)."},{h:"Your spirit", d:"Where the Spirit bears witness (Romans 8:16)."}]},
+    {name:"New Jerusalem", note:"No temple, because God and the Lamb are its temple (Revelation 21:22).", zones:[{h:"The renewed earth", d:"The nations walk by its light (Revelation 21:24)."},{h:"The holy city", d:"A perfect cube like the Most Holy Place (21:16)."},{h:"God's throne", d:"“They will see his face” (22:4)."}]}
+  ]},
+  {t:"tree", title:"The skeleton of this study", root:"The Tabernacle: God's Dwelling Design", children:[
+    {h:"Why and where it began", children:["The purpose: God wants to live among us","Eden: the first tabernacle","Design and construction"]},
+    {h:"Inside and around it", children:["The furniture up close","The camp around the tabernacle"]},
+    {h:"Its story", children:["The journey of Moses' tabernacle","The Tabernacle of David","Moses vs David side by side","From tent to temple to Christ"]},
+    {h:"For us now", children:["You are the tabernacle","Living in the presence today","The big picture review"]}
+  ]},
+  {t:"flow", title:"The dwelling moves closer", nodes:[{h:"Eden", d:"God walks with people"},{h:"Tabernacle", d:"God in the middle of the camp"},{h:"Temple", d:"God in the city"},{h:"Jesus", d:"God in a human body"},{h:"The Spirit", d:"God within his people"},{h:"New creation", d:"God with all his people for ever"}]},
+  {t:"callout", title:"Try the interactive pieces", text:"Switch the layers of the design above, walk through the tabernacle from the gate to the ark, watch the twelve tribes set out in marching order, play the journeys on the maps, and compare the tents of Moses and David row by row."}
 ];
 
 (window.CHAPTERS = window.CHAPTERS || {})["jesus"] = (window.CHAPTERS["jesus"] || []).concat([
@@ -27828,6 +27904,18 @@ window.BOOKS.push({
   overview: window.OVERVIEW_SHADOWS || [],
   chapters: CH.shadows || []
 });
+
+window.BOOKS.push({
+  id: "tabernacle",
+  title: "The Tabernacle: God's Dwelling Design",
+  short: "The Tabernacle",
+  tagline: "From Eden to the tent of Moses, the tent of David and the temple you are: the purpose, design and meaning of God's dwelling place.",
+  intro: "God's great desire is to live among his people. This study walks through the tabernacle's purpose, materials and furniture, the camp around it and its journey through Israel's history, compares the Tabernacle of Moses with the Tabernacle of David, traces the same design back to Eden and forward to Jesus, the church and you, and shows what it means for everyday life with God now.",
+  icon: "lamp",
+  color: "#B5651D",
+  overview: window.OVERVIEW_TABERNACLE || [],
+  chapters: CH.tabernacle || []
+});
 })();
 
 </script>
@@ -28108,6 +28196,108 @@ X.accordion = {
     return H.title(k, H.I.bulb)+'<div class="acc">'+k.items.map(function(it){ return '<details><summary>'+H.md(it.h)+'</summary><div>'+H.md(it.d||"").split(/\n\n/).map(function(p){ return '<p>'+p+'</p>'; }).join("")+(it.ref?'<small>'+H.esc(it.ref)+'</small>':'')+'</div></details>'; }).join("")+'</div>';
   }
 };
+/* ---------- OVERLAY: one three-zone design, many layers (Eden, tabernacle, temple, believer...) ---------- */
+X.overlay = {
+  render: function(k, H){
+    var Z = [{x:20,y:20,w:560,h:300,r:22},{x:60,y:62,w:420,h:216,r:16},{x:82,y:86,w:170,h:168,r:12}];
+    var svg = '<svg viewBox="0 0 600 340" class="ov-svg" role="img" aria-label="'+H.esc(H.plain(k.title||"Layered design"))+'">'+
+      Z.map(function(z, i){ return '<rect class="ov-z ov-z'+i+'" data-z="'+i+'" x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" rx="'+z.r+'" tabindex="0" role="button"/>'; }).join("")+
+      '<text class="ov-t" data-t="0" x="300" y="47" text-anchor="middle"></text><text class="ov-t" data-t="1" x="366" y="175" text-anchor="middle"></text><text class="ov-t" data-t="2" x="167" y="175" text-anchor="middle"></text>'+
+      '<path class="ov-arrow" d="M596 170 H488" marker-end="url(#ovah)"/><text class="ov-east" x="574" y="306" text-anchor="end">'+H.esc(k.entry||"Entrance from the east \u2192 inward")+'</text>'+
+      '<defs><marker id="ovah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>';
+    return H.title(k, H.I.map)+'<div class="ov" data-k="'+J(k)+'"><div class="ov-tabs" role="tablist">'+
+      k.layers.map(function(l, i){ return '<button class="chip'+(i?"":" on")+'" role="tab" data-l="'+i+'">'+H.md(l.name)+'</button>'; }).join("")+
+      '<button class="btn small ov-play">Play all layers</button></div>'+svg+'<div class="ov-info" aria-live="polite"></div></div>';
+  },
+  wire: function(el, H){
+    var k = rd(el), cur = 0, timer = null, info = el.querySelector(".ov-info");
+    function short(s){ s = H.plain(s); return s.length > 20 ? s.slice(0, 19) + "…" : s; }
+    function setLayer(i, zone){
+      cur = i; var l = k.layers[i];
+      el.querySelectorAll(".ov-tabs .chip").forEach(function(c){ c.classList.toggle("on", +c.dataset.l === i); });
+      el.querySelectorAll(".ov-t").forEach(function(t){
+        var z = l.zones[+t.dataset.t] || {h:""}; t.textContent = short(z.h);
+        if (t.animate && !reduce) t.animate([{opacity:0, transform:"translateY(8px)"},{opacity:1, transform:"none"}], {duration:450, delay:+t.dataset.t*120, fill:"backwards"});
+      });
+      el.style.setProperty("--ovh", l.hue != null ? l.hue : (i*57)%360);
+      el.querySelectorAll(".ov-z").forEach(function(r){ r.classList.toggle("on", zone != null && +r.dataset.z === zone); if (r.animate && !reduce && zone == null) r.animate([{opacity:.4},{opacity:1}], {duration:500, delay:(2-+r.dataset.z)*100}); });
+      var z = zone != null ? l.zones[zone] : null;
+      info.innerHTML = z ? '<b>'+H.md(l.name)+': '+H.md(z.h)+'</b><p>'+H.md(z.d||"")+'</p>'+(z.ref?'<small>'+H.esc(z.ref)+'</small>':'')
+                         : '<b>'+H.md(l.name)+'</b><p>'+H.md(l.note||"Tap a zone to see what it means in this layer.")+'</p>';
+    }
+    el.querySelectorAll(".ov-tabs .chip").forEach(function(c){ c.onclick = function(){ clearInterval(timer); setLayer(+c.dataset.l); }; });
+    el.querySelectorAll(".ov-z").forEach(function(r){
+      function go(){ clearInterval(timer); setLayer(cur, +r.dataset.z); }
+      r.addEventListener("click", go); r.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+    });
+    el.querySelector(".ov-play").onclick = function(){ clearInterval(timer); var i = 0; setLayer(0); timer = setInterval(function(){ i++; if (i >= k.layers.length){ clearInterval(timer); return; } setLayer(i); }, reduce ? 800 : 2600); };
+    setLayer(0);
+  }
+};
+
+/* ---------- VS: two-sided comparison with "differences only" filter ---------- */
+X.vs = {
+  render: function(k, H){
+    return H.title(k, H.I.diagram)+'<div class="vs" data-k="'+J(k)+'"><div class="vs-head"><div class="vs-side a"><b>'+H.md(k.left.name)+'</b><small>'+H.md(k.left.sub||"")+'</small></div><div class="vs-mid">vs</div><div class="vs-side b"><b>'+H.md(k.right.name)+'</b><small>'+H.md(k.right.sub||"")+'</small></div></div>'+
+      '<div class="vs-tools"><button class="chip on" data-f="all">Everything</button><button class="chip" data-f="diff">Differences only</button><button class="chip" data-f="same">What they share</button></div>'+
+      '<div class="vs-rows">'+k.rows.map(function(r, i){
+        return '<button class="vs-row'+(r.same?" same":"")+'" data-i="'+i+'" style="animation-delay:'+(i*0.05)+'s"><span class="vs-k">'+H.md(r.k)+'</span><span class="vs-a">'+H.md(r.a)+'</span><span class="vs-b">'+H.md(r.b)+'</span>'+(r.note?'<span class="vs-note">'+H.md(r.note)+(r.ref?' <small>'+H.esc(r.ref)+'</small>':'')+'</span>':'')+'</button>';
+      }).join("")+'</div><p class="vs-hint">Tap a row for the explanation.</p></div>';
+  },
+  wire: function(el){
+    el.querySelectorAll(".vs-tools .chip").forEach(function(c){ c.onclick = function(){
+      el.querySelectorAll(".vs-tools .chip").forEach(function(x){ x.classList.toggle("on", x === c); });
+      el.querySelectorAll(".vs-row").forEach(function(r){ var same = r.classList.contains("same"); r.hidden = (c.dataset.f === "diff" && same) || (c.dataset.f === "same" && !same); });
+    }; });
+    el.querySelectorAll(".vs-row").forEach(function(r){ r.onclick = function(){ r.classList.toggle("open"); }; });
+  }
+};
+
+/* ---------- CAMP: the twelve tribes around the tabernacle (Numbers 2-3, 10) ---------- */
+var CAMP = [
+  {id:"judah", side:"East", x:510, y:300, lead:1, n:"74,600"}, {id:"issachar", side:"East", x:510, y:200, n:"54,400"}, {id:"zebulun", side:"East", x:510, y:400, n:"57,400"},
+  {id:"reuben", side:"South", x:300, y:510, lead:1, n:"46,500"}, {id:"simeon", side:"South", x:200, y:510, n:"59,300"}, {id:"gad", side:"South", x:400, y:510, n:"45,650"},
+  {id:"ephraim", side:"West", x:90, y:300, lead:1, n:"40,500"}, {id:"manasseh", side:"West", x:90, y:200, n:"32,200"}, {id:"benjamin", side:"West", x:90, y:400, n:"35,400"},
+  {id:"dan", side:"North", x:300, y:90, lead:1, n:"62,700"}, {id:"asher", side:"North", x:200, y:90, n:"41,500"}, {id:"naphtali", side:"North", x:400, y:90, n:"53,400"},
+  {id:"priests", side:"Inner east", x:405, y:300, levi:1}, {id:"kohath", side:"Inner south", x:300, y:405, levi:1}, {id:"gershon", side:"Inner west", x:195, y:300, levi:1}, {id:"merari", side:"Inner north", x:300, y:195, levi:1}
+];
+var CAMP_NAME = {judah:"Judah", issachar:"Issachar", zebulun:"Zebulun", reuben:"Reuben", simeon:"Simeon", gad:"Gad", ephraim:"Ephraim", manasseh:"Manasseh", benjamin:"Benjamin", dan:"Dan", asher:"Asher", naphtali:"Naphtali", priests:"Moses, Aaron & priests", kohath:"Kohathites", gershon:"Gershonites", merari:"Merarites"};
+var MARCH = [["judah","issachar","zebulun"],["gershon","merari"],["reuben","simeon","gad"],["kohath"],["ephraim","manasseh","benjamin"],["dan","asher","naphtali"]];
+X.camp = {
+  render: function(k, H){
+    var g = '<rect class="cp-tab" x="250" y="270" width="100" height="60" rx="4"/><text class="cp-tl" x="300" y="304" text-anchor="middle">Tabernacle</text>';
+    CAMP.forEach(function(t){
+      var w = t.levi ? 86 : 92, h = t.levi ? 34 : 46, name = CAMP_NAME[t.id];
+      g += '<g class="cp-t'+(t.levi?" levi":"")+(t.lead?" lead":"")+'" data-id="'+t.id+'" tabindex="0" role="button" aria-label="'+name+'"><rect x="'+(t.x-w/2)+'" y="'+(t.y-h/2)+'" width="'+w+'" height="'+h+'" rx="8"/>'+
+        '<text x="'+t.x+'" y="'+(t.y+(t.levi?4:-1))+'" text-anchor="middle" class="cp-n">'+(t.id === "priests" ? "Priests" : name)+'</text>'+(t.n?'<text x="'+t.x+'" y="'+(t.y+14)+'" text-anchor="middle" class="cp-c">'+t.n+'</text>':'')+'</g>';
+    });
+    g += '<text class="cp-dir" x="300" y="30" text-anchor="middle">North</text><text class="cp-dir" x="300" y="585" text-anchor="middle">South</text><text class="cp-dir" x="-44" y="304">West</text><text class="cp-dir" x="644" y="304" text-anchor="end">East</text>';
+    return H.title(k, H.I.map)+'<div class="cp" data-k="'+J(k)+'"><svg viewBox="-50 0 700 600" class="cp-svg" role="img" aria-label="The camp of Israel around the tabernacle">'+g+'</svg>'+
+      '<div class="geo-bar"><button class="btn small cp-march">Show the order of march</button><span class="geo-hint">Tap a tribe or Levite clan. Numbers are the fighting men counted in Numbers 1–2.</span></div>'+
+      '<div class="cp-info" aria-live="polite"><b>'+H.md(k.intro_h||"God at the centre")+'</b><p>'+H.md(k.intro||"Twelve tribes camp in four groups of three, each facing the tent of meeting, with the Levites as an inner ring. The leading tribe of each side carries the banner.")+'</p></div></div>';
+  },
+  wire: function(el, H){
+    var k = rd(el), info = el.querySelector(".cp-info"), timer = [];
+    function show(id){
+      var t = CAMP.filter(function(x){ return x.id === id; })[0], c = (k.tribes||{})[id] || {};
+      el.querySelectorAll(".cp-t").forEach(function(n){ n.classList.toggle("on", n.dataset.id === id); });
+      info.innerHTML = '<b>'+H.md(c.h || CAMP_NAME[id])+'</b><small>'+H.esc(t.side)+(t.n?' · '+t.n+' men':'')+(t.lead?' · carries the banner of this side':'')+'</small><p>'+H.md(c.d||"")+'</p>';
+    }
+    el.querySelectorAll(".cp-t").forEach(function(n){
+      n.addEventListener("click", function(){ timer.forEach(clearTimeout); show(n.dataset.id); });
+      n.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); show(n.dataset.id); } });
+    });
+    el.querySelector(".cp-march").onclick = function(){
+      timer.forEach(clearTimeout); timer = [];
+      var labels = k.march || ["1. Judah's camp sets out first","2. Gershonites and Merarites carry the tent and frames","3. Reuben's camp","4. Kohathites carry the holy furniture","5. Ephraim's camp","6. Dan's camp, the rear guard"];
+      MARCH.forEach(function(grp, i){ timer.push(setTimeout(function(){
+        el.querySelectorAll(".cp-t").forEach(function(n){ n.classList.toggle("on", grp.indexOf(n.dataset.id) >= 0); n.classList.toggle("done", MARCH.slice(0, i).some(function(g){ return g.indexOf(n.dataset.id) >= 0; })); });
+        info.innerHTML = '<b>Order of march (Numbers 10:11-28)</b><p>'+H.md(labels[i])+'</p>';
+      }, i*(reduce?50:1500))); });
+      timer.push(setTimeout(function(){ el.querySelectorAll(".cp-t").forEach(function(n){ n.classList.remove("done"); }); }, MARCH.length*(reduce?50:1500)+1500));
+    };
+  }
+};
 })();
 
 (function(){
@@ -28360,7 +28550,7 @@ function viewHome(){
   var total = 0; BOOKS.forEach(function(b){ total += b.chapters.length; });
   var h = '<section class="wrap hero">'+
     '<div><h1>Read the Bible with first-century Jewish eyes.</h1>'+
-    '<p class="lead">Four studies in one place: how Jesus taught as a Jewish rabbi, what Israel’s feasts reveal about him, how Revelation reads to someone steeped in the Hebrew Scriptures, and a deep study of the covenants, sacrifices, priests, kings, prophets and exile that the gospel fulfils. '+total+' chapters, with maps, diagrams, games and quizzes.</p>'+
+    '<p class="lead">Five studies in one place: how Jesus taught as a Jewish rabbi, what Israel’s feasts reveal about him, how Revelation reads to someone steeped in the Hebrew Scriptures, the covenants, sacrifices, priests, kings and prophets that the gospel fulfils, and the tabernacle, God’s dwelling design from Eden to you. '+total+' chapters, with maps, diagrams, games and quizzes.</p>'+
     '<div class="cta"><a class="btn" href="#/'+(BOOKS[0]?BOOKS[0].id:"")+'">Start reading</a><a class="btn ghost" href="#/glossary">Browse the glossary</a></div></div>'+
     menorahSVG()+'</section>'+
     '<section class="wrap"><div class="sectionhead"><h2>Choose a study</h2></div><div class="books">'+

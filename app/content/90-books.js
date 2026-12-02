@@ -48,4 +48,16 @@ window.BOOKS.push({
   overview: window.OVERVIEW_SHADOWS || [],
   chapters: CH.shadows || []
 });
+
+window.BOOKS.push({
+  id: "tabernacle",
+  title: "The Tabernacle: God's Dwelling Design",
+  short: "The Tabernacle",
+  tagline: "From Eden to the tent of Moses, the tent of David and the temple you are: the purpose, design and meaning of God's dwelling place.",
+  intro: "God's great desire is to live among his people. This study walks through the tabernacle's purpose, materials and furniture, the camp around it and its journey through Israel's history, compares the Tabernacle of Moses with the Tabernacle of David, traces the same design back to Eden and forward to Jesus, the church and you, and shows what it means for everyday life with God now.",
+  icon: "lamp",
+  color: "#B5651D",
+  overview: window.OVERVIEW_TABERNACLE || [],
+  chapters: CH.tabernacle || []
+});
 })();

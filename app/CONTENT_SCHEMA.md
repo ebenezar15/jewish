@@ -56,3 +56,6 @@ Run `python3 app/build.py` to bundle everything into `index.html`.
 | `kings` | `title`, `items[{name, group, when, verdict:"good"/"bad"/"mixed", d, ref}]` | filterable reign chart (filter chips by `group`) |
 | `stepper` | `title`, `items[{h, d, why?, christ?, ref?}]` | step-by-step animated walkthrough |
 | `accordion` | `title?`, `items[{h, d, ref?}]` (`d` may contain blank-line paragraphs) | expandable details |
+| `overlay` | `title`, `entry?`, `layers[{name, note, hue?(0-360), zones[outer, middle, inner] each {h (max 18 chars), d, ref?}}]` (3–7 layers) | one three-zone design re-labelled layer by layer (e.g. Eden → tabernacle → temple → you); tabs, "play all", tap a zone |
+| `vs` | `title`, `left{name, sub}`, `right{name, sub}`, `rows[{k, a, b, note?, ref?, same?:true}]` | two-sided comparison with "differences only / what they share" filters; tap a row for the note |
+| `camp` | `title`, `intro_h?`, `intro?`, `tribes{judah, issachar, zebulun, reuben, simeon, gad, ephraim, manasseh, benjamin, dan, asher, naphtali, priests, kohath, gershon, merari}` each `{h?, d}`, `march?[6 strings]` | the camp of Numbers 2–3 around the tabernacle, with an animated order of march (Numbers 10) |

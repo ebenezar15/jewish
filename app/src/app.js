@@ -248,7 +248,7 @@ function viewHome(){
   var total = 0; BOOKS.forEach(function(b){ total += b.chapters.length; });
   var h = '<section class="wrap hero">'+
     '<div><h1>Read the Bible with first-century Jewish eyes.</h1>'+
-    '<p class="lead">Four studies in one place: how Jesus taught as a Jewish rabbi, what Israel’s feasts reveal about him, how Revelation reads to someone steeped in the Hebrew Scriptures, and a deep study of the covenants, sacrifices, priests, kings, prophets and exile that the gospel fulfils. '+total+' chapters, with maps, diagrams, games and quizzes.</p>'+
+    '<p class="lead">Five studies in one place: how Jesus taught as a Jewish rabbi, what Israel’s feasts reveal about him, how Revelation reads to someone steeped in the Hebrew Scriptures, the covenants, sacrifices, priests, kings and prophets that the gospel fulfils, and the tabernacle, God’s dwelling design from Eden to you. '+total+' chapters, with maps, diagrams, games and quizzes.</p>'+
     '<div class="cta"><a class="btn" href="#/'+(BOOKS[0]?BOOKS[0].id:"")+'">Start reading</a><a class="btn ghost" href="#/glossary">Browse the glossary</a></div></div>'+
     menorahSVG()+'</section>'+
     '<section class="wrap"><div class="sectionhead"><h2>Choose a study</h2></div><div class="books">'+

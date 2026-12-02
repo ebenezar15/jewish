@@ -76,3 +76,23 @@ window.OVERVIEW_SHADOWS = [
   {t:"flow", title:"How every chapter works", nodes:[{h:"In its own world", d:"What it was and how it was done"},{h:"Why God gave it", d:"Theological, cultural and practical reasons"},{h:"The shadow", d:"What it pointed to"},{h:"The substance", d:"How Jesus fulfils it"},{h:"The relationship restored", d:"What it means for us now"}]},
   {t:"callout", title:"Try the interactive pieces", text:"Look for maps you can play, a tabernacle you can walk through, step-by-step rituals, filterable charts of every king and judge, matching games and connection diagrams. The **Bible atlas** and **Shadow to substance** pages on the home screen gather them all in one place."}
 ];
+
+window.OVERVIEW_TABERNACLE = [
+  {t:"p", text:"“Let them make me a sanctuary, that I may dwell in their midst.” The tabernacle is not a museum of old furniture. It is God’s answer to the deepest question in the Bible: **how can a holy God live with people?** This study follows that one design from Eden, through the tent of Moses and the tent of David, to Jesus, the church and your own life today."},
+  {t:"quote", text:"Let them make me a sanctuary, that I may dwell in their midst.", ref:"Exodus 25:8"},
+  {t:"overlay", title:"One design across the whole Bible", entry:"Approach from the east → inward", layers:[
+    {name:"Eden", note:"The garden was the first sanctuary: God walked there, cherubim guarded its eastern entrance, and Adam served as its priest.", zones:[{h:"The wider earth", d:"Land to be filled and cared for (Genesis 1:28)."},{h:"The garden", d:"Planted by God, entered from the east (Genesis 2:8; 3:24)."},{h:"Eden, God's presence", d:"Where God walked with people (Genesis 3:8)."}]},
+    {name:"Tabernacle", note:"The portable sanctuary built at Sinai.", zones:[{h:"Outer court", d:"Altar and laver; every Israelite could bring an offering."},{h:"Holy Place", d:"Lampstand, table and incense; priests only."},{h:"Most Holy Place", d:"The ark and mercy seat; the high priest once a year."}]},
+    {name:"Jesus", note:"“The Word became flesh and tabernacled among us” (John 1:14).", zones:[{h:"His public life", d:"Seen, heard and touched by crowds."},{h:"His disciples", d:"The inner circle who knew him closely."},{h:"His glory", d:"“We have seen his glory” (John 1:14; Matthew 17:2)."}]},
+    {name:"You", note:"“Do you not know that your body is a temple of the Holy Spirit within you?” (1 Corinthians 6:19). A devotional picture, not a biblical formula.", zones:[{h:"Your life and body", d:"Offered as a living sacrifice (Romans 12:1)."},{h:"Your heart and mind", d:"Renewed and filled with light (Romans 12:2)."},{h:"Your spirit", d:"Where the Spirit bears witness (Romans 8:16)."}]},
+    {name:"New Jerusalem", note:"No temple, because God and the Lamb are its temple (Revelation 21:22).", zones:[{h:"The renewed earth", d:"The nations walk by its light (Revelation 21:24)."},{h:"The holy city", d:"A perfect cube like the Most Holy Place (21:16)."},{h:"God's throne", d:"“They will see his face” (22:4)."}]}
+  ]},
+  {t:"tree", title:"The skeleton of this study", root:"The Tabernacle: God's Dwelling Design", children:[
+    {h:"Why and where it began", children:["The purpose: God wants to live among us","Eden: the first tabernacle","Design and construction"]},
+    {h:"Inside and around it", children:["The furniture up close","The camp around the tabernacle"]},
+    {h:"Its story", children:["The journey of Moses' tabernacle","The Tabernacle of David","Moses vs David side by side","From tent to temple to Christ"]},
+    {h:"For us now", children:["You are the tabernacle","Living in the presence today","The big picture review"]}
+  ]},
+  {t:"flow", title:"The dwelling moves closer", nodes:[{h:"Eden", d:"God walks with people"},{h:"Tabernacle", d:"God in the middle of the camp"},{h:"Temple", d:"God in the city"},{h:"Jesus", d:"God in a human body"},{h:"The Spirit", d:"God within his people"},{h:"New creation", d:"God with all his people for ever"}]},
+  {t:"callout", title:"Try the interactive pieces", text:"Switch the layers of the design above, walk through the tabernacle from the gate to the ark, watch the twelve tribes set out in marching order, play the journeys on the maps, and compare the tents of Moses and David row by row."}
+];

@@ -274,4 +274,106 @@ X.accordion = {
     return H.title(k, H.I.bulb)+'<div class="acc">'+k.items.map(function(it){ return '<details><summary>'+H.md(it.h)+'</summary><div>'+H.md(it.d||"").split(/\n\n/).map(function(p){ return '<p>'+p+'</p>'; }).join("")+(it.ref?'<small>'+H.esc(it.ref)+'</small>':'')+'</div></details>'; }).join("")+'</div>';
   }
 };
+/* ---------- OVERLAY: one three-zone design, many layers (Eden, tabernacle, temple, believer...) ---------- */
+X.overlay = {
+  render: function(k, H){
+    var Z = [{x:20,y:20,w:560,h:300,r:22},{x:60,y:62,w:420,h:216,r:16},{x:82,y:86,w:170,h:168,r:12}];
+    var svg = '<svg viewBox="0 0 600 340" class="ov-svg" role="img" aria-label="'+H.esc(H.plain(k.title||"Layered design"))+'">'+
+      Z.map(function(z, i){ return '<rect class="ov-z ov-z'+i+'" data-z="'+i+'" x="'+z.x+'" y="'+z.y+'" width="'+z.w+'" height="'+z.h+'" rx="'+z.r+'" tabindex="0" role="button"/>'; }).join("")+
+      '<text class="ov-t" data-t="0" x="300" y="47" text-anchor="middle"></text><text class="ov-t" data-t="1" x="366" y="175" text-anchor="middle"></text><text class="ov-t" data-t="2" x="167" y="175" text-anchor="middle"></text>'+
+      '<path class="ov-arrow" d="M596 170 H488" marker-end="url(#ovah)"/><text class="ov-east" x="574" y="306" text-anchor="end">'+H.esc(k.entry||"Entrance from the east \u2192 inward")+'</text>'+
+      '<defs><marker id="ovah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>';
+    return H.title(k, H.I.map)+'<div class="ov" data-k="'+J(k)+'"><div class="ov-tabs" role="tablist">'+
+      k.layers.map(function(l, i){ return '<button class="chip'+(i?"":" on")+'" role="tab" data-l="'+i+'">'+H.md(l.name)+'</button>'; }).join("")+
+      '<button class="btn small ov-play">Play all layers</button></div>'+svg+'<div class="ov-info" aria-live="polite"></div></div>';
+  },
+  wire: function(el, H){
+    var k = rd(el), cur = 0, timer = null, info = el.querySelector(".ov-info");
+    function short(s){ s = H.plain(s); return s.length > 20 ? s.slice(0, 19) + "…" : s; }
+    function setLayer(i, zone){
+      cur = i; var l = k.layers[i];
+      el.querySelectorAll(".ov-tabs .chip").forEach(function(c){ c.classList.toggle("on", +c.dataset.l === i); });
+      el.querySelectorAll(".ov-t").forEach(function(t){
+        var z = l.zones[+t.dataset.t] || {h:""}; t.textContent = short(z.h);
+        if (t.animate && !reduce) t.animate([{opacity:0, transform:"translateY(8px)"},{opacity:1, transform:"none"}], {duration:450, delay:+t.dataset.t*120, fill:"backwards"});
+      });
+      el.style.setProperty("--ovh", l.hue != null ? l.hue : (i*57)%360);
+      el.querySelectorAll(".ov-z").forEach(function(r){ r.classList.toggle("on", zone != null && +r.dataset.z === zone); if (r.animate && !reduce && zone == null) r.animate([{opacity:.4},{opacity:1}], {duration:500, delay:(2-+r.dataset.z)*100}); });
+      var z = zone != null ? l.zones[zone] : null;
+      info.innerHTML = z ? '<b>'+H.md(l.name)+': '+H.md(z.h)+'</b><p>'+H.md(z.d||"")+'</p>'+(z.ref?'<small>'+H.esc(z.ref)+'</small>':'')
+                         : '<b>'+H.md(l.name)+'</b><p>'+H.md(l.note||"Tap a zone to see what it means in this layer.")+'</p>';
+    }
+    el.querySelectorAll(".ov-tabs .chip").forEach(function(c){ c.onclick = function(){ clearInterval(timer); setLayer(+c.dataset.l); }; });
+    el.querySelectorAll(".ov-z").forEach(function(r){
+      function go(){ clearInterval(timer); setLayer(cur, +r.dataset.z); }
+      r.addEventListener("click", go); r.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+    });
+    el.querySelector(".ov-play").onclick = function(){ clearInterval(timer); var i = 0; setLayer(0); timer = setInterval(function(){ i++; if (i >= k.layers.length){ clearInterval(timer); return; } setLayer(i); }, reduce ? 800 : 2600); };
+    setLayer(0);
+  }
+};
+
+/* ---------- VS: two-sided comparison with "differences only" filter ---------- */
+X.vs = {
+  render: function(k, H){
+    return H.title(k, H.I.diagram)+'<div class="vs" data-k="'+J(k)+'"><div class="vs-head"><div class="vs-side a"><b>'+H.md(k.left.name)+'</b><small>'+H.md(k.left.sub||"")+'</small></div><div class="vs-mid">vs</div><div class="vs-side b"><b>'+H.md(k.right.name)+'</b><small>'+H.md(k.right.sub||"")+'</small></div></div>'+
+      '<div class="vs-tools"><button class="chip on" data-f="all">Everything</button><button class="chip" data-f="diff">Differences only</button><button class="chip" data-f="same">What they share</button></div>'+
+      '<div class="vs-rows">'+k.rows.map(function(r, i){
+        return '<button class="vs-row'+(r.same?" same":"")+'" data-i="'+i+'" style="animation-delay:'+(i*0.05)+'s"><span class="vs-k">'+H.md(r.k)+'</span><span class="vs-a">'+H.md(r.a)+'</span><span class="vs-b">'+H.md(r.b)+'</span>'+(r.note?'<span class="vs-note">'+H.md(r.note)+(r.ref?' <small>'+H.esc(r.ref)+'</small>':'')+'</span>':'')+'</button>';
+      }).join("")+'</div><p class="vs-hint">Tap a row for the explanation.</p></div>';
+  },
+  wire: function(el){
+    el.querySelectorAll(".vs-tools .chip").forEach(function(c){ c.onclick = function(){
+      el.querySelectorAll(".vs-tools .chip").forEach(function(x){ x.classList.toggle("on", x === c); });
+      el.querySelectorAll(".vs-row").forEach(function(r){ var same = r.classList.contains("same"); r.hidden = (c.dataset.f === "diff" && same) || (c.dataset.f === "same" && !same); });
+    }; });
+    el.querySelectorAll(".vs-row").forEach(function(r){ r.onclick = function(){ r.classList.toggle("open"); }; });
+  }
+};
+
+/* ---------- CAMP: the twelve tribes around the tabernacle (Numbers 2-3, 10) ---------- */
+var CAMP = [
+  {id:"judah", side:"East", x:510, y:300, lead:1, n:"74,600"}, {id:"issachar", side:"East", x:510, y:200, n:"54,400"}, {id:"zebulun", side:"East", x:510, y:400, n:"57,400"},
+  {id:"reuben", side:"South", x:300, y:510, lead:1, n:"46,500"}, {id:"simeon", side:"South", x:200, y:510, n:"59,300"}, {id:"gad", side:"South", x:400, y:510, n:"45,650"},
+  {id:"ephraim", side:"West", x:90, y:300, lead:1, n:"40,500"}, {id:"manasseh", side:"West", x:90, y:200, n:"32,200"}, {id:"benjamin", side:"West", x:90, y:400, n:"35,400"},
+  {id:"dan", side:"North", x:300, y:90, lead:1, n:"62,700"}, {id:"asher", side:"North", x:200, y:90, n:"41,500"}, {id:"naphtali", side:"North", x:400, y:90, n:"53,400"},
+  {id:"priests", side:"Inner east", x:405, y:300, levi:1}, {id:"kohath", side:"Inner south", x:300, y:405, levi:1}, {id:"gershon", side:"Inner west", x:195, y:300, levi:1}, {id:"merari", side:"Inner north", x:300, y:195, levi:1}
+];
+var CAMP_NAME = {judah:"Judah", issachar:"Issachar", zebulun:"Zebulun", reuben:"Reuben", simeon:"Simeon", gad:"Gad", ephraim:"Ephraim", manasseh:"Manasseh", benjamin:"Benjamin", dan:"Dan", asher:"Asher", naphtali:"Naphtali", priests:"Moses, Aaron & priests", kohath:"Kohathites", gershon:"Gershonites", merari:"Merarites"};
+var MARCH = [["judah","issachar","zebulun"],["gershon","merari"],["reuben","simeon","gad"],["kohath"],["ephraim","manasseh","benjamin"],["dan","asher","naphtali"]];
+X.camp = {
+  render: function(k, H){
+    var g = '<rect class="cp-tab" x="250" y="270" width="100" height="60" rx="4"/><text class="cp-tl" x="300" y="304" text-anchor="middle">Tabernacle</text>';
+    CAMP.forEach(function(t){
+      var w = t.levi ? 86 : 92, h = t.levi ? 34 : 46, name = CAMP_NAME[t.id];
+      g += '<g class="cp-t'+(t.levi?" levi":"")+(t.lead?" lead":"")+'" data-id="'+t.id+'" tabindex="0" role="button" aria-label="'+name+'"><rect x="'+(t.x-w/2)+'" y="'+(t.y-h/2)+'" width="'+w+'" height="'+h+'" rx="8"/>'+
+        '<text x="'+t.x+'" y="'+(t.y+(t.levi?4:-1))+'" text-anchor="middle" class="cp-n">'+(t.id === "priests" ? "Priests" : name)+'</text>'+(t.n?'<text x="'+t.x+'" y="'+(t.y+14)+'" text-anchor="middle" class="cp-c">'+t.n+'</text>':'')+'</g>';
+    });
+    g += '<text class="cp-dir" x="300" y="30" text-anchor="middle">North</text><text class="cp-dir" x="300" y="585" text-anchor="middle">South</text><text class="cp-dir" x="-44" y="304">West</text><text class="cp-dir" x="644" y="304" text-anchor="end">East</text>';
+    return H.title(k, H.I.map)+'<div class="cp" data-k="'+J(k)+'"><svg viewBox="-50 0 700 600" class="cp-svg" role="img" aria-label="The camp of Israel around the tabernacle">'+g+'</svg>'+
+      '<div class="geo-bar"><button class="btn small cp-march">Show the order of march</button><span class="geo-hint">Tap a tribe or Levite clan. Numbers are the fighting men counted in Numbers 1–2.</span></div>'+
+      '<div class="cp-info" aria-live="polite"><b>'+H.md(k.intro_h||"God at the centre")+'</b><p>'+H.md(k.intro||"Twelve tribes camp in four groups of three, each facing the tent of meeting, with the Levites as an inner ring. The leading tribe of each side carries the banner.")+'</p></div></div>';
+  },
+  wire: function(el, H){
+    var k = rd(el), info = el.querySelector(".cp-info"), timer = [];
+    function show(id){
+      var t = CAMP.filter(function(x){ return x.id === id; })[0], c = (k.tribes||{})[id] || {};
+      el.querySelectorAll(".cp-t").forEach(function(n){ n.classList.toggle("on", n.dataset.id === id); });
+      info.innerHTML = '<b>'+H.md(c.h || CAMP_NAME[id])+'</b><small>'+H.esc(t.side)+(t.n?' · '+t.n+' men':'')+(t.lead?' · carries the banner of this side':'')+'</small><p>'+H.md(c.d||"")+'</p>';
+    }
+    el.querySelectorAll(".cp-t").forEach(function(n){
+      n.addEventListener("click", function(){ timer.forEach(clearTimeout); show(n.dataset.id); });
+      n.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); show(n.dataset.id); } });
+    });
+    el.querySelector(".cp-march").onclick = function(){
+      timer.forEach(clearTimeout); timer = [];
+      var labels = k.march || ["1. Judah's camp sets out first","2. Gershonites and Merarites carry the tent and frames","3. Reuben's camp","4. Kohathites carry the holy furniture","5. Ephraim's camp","6. Dan's camp, the rear guard"];
+      MARCH.forEach(function(grp, i){ timer.push(setTimeout(function(){
+        el.querySelectorAll(".cp-t").forEach(function(n){ n.classList.toggle("on", grp.indexOf(n.dataset.id) >= 0); n.classList.toggle("done", MARCH.slice(0, i).some(function(g){ return g.indexOf(n.dataset.id) >= 0; })); });
+        info.innerHTML = '<b>Order of march (Numbers 10:11-28)</b><p>'+H.md(labels[i])+'</p>';
+      }, i*(reduce?50:1500))); });
+      timer.push(setTimeout(function(){ el.querySelectorAll(".cp-t").forEach(function(n){ n.classList.remove("done"); }); }, MARCH.length*(reduce?50:1500)+1500));
+    };
+  }
+};
 })();
